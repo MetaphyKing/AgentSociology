@@ -1,0 +1,118 @@
+================================================================================
+AGENTSOCIOLOGY CHEAT SHEET
+================================================================================
+
+QUICK START
+-----------
+1. Install: pip install -e . OR clone from GitHub
+2. First run: python agentsociology.py --version
+3. Create subgroup: python agentsociology.py subgroup create "Name" --creator FORGE
+
+================================================================================
+SUBGROUP COMMANDS
+--------------------------------------------------------------------------------
+
+Create:
+  python agentsociology.py subgroup create "Philosophy Circle" --creator FORGE
+
+Add agent:
+  python agentsociology.py subgroup add <subgroup_id> ATLAS
+
+List:
+  python agentsociology.py subgroup list
+
+Disband:
+  python agentsociology.py subgroup disband <subgroup_id>
+
+================================================================================
+NORM COMMANDS
+--------------------------------------------------------------------------------
+
+Record:
+  python agentsociology.py norm record "consensus_style" "vote_before_act" --strength 0.9
+
+List (all):
+  python agentsociology.py norm list
+
+List (filtered):
+  python agentsociology.py norm list --key consensus_style
+
+================================================================================
+ARCHETYPE COMMANDS
+--------------------------------------------------------------------------------
+
+Assign:
+  python agentsociology.py archetype assign ATLAS Builder
+  (Roles: Seeker, Balancer, Guardian, Builder, Muse)
+
+List:
+  python agentsociology.py archetype list
+
+================================================================================
+MEMORY COMMANDS
+--------------------------------------------------------------------------------
+
+Recent events:
+  python agentsociology.py memory recent --limit 20
+
+================================================================================
+PYTHON API
+--------------------------------------------------------------------------------
+
+Import:
+  from agentsociology import AgentSociology
+
+Basic:
+  soc = AgentSociology()
+  g = soc.create_subgroup("Name", "FORGE")
+  soc.add_to_subgroup(g["id"], "ATLAS")
+  soc.record_norm("key", "value", strength=0.9)
+  soc.assign_archetype("ATLAS", "Builder")
+
+Query:
+  soc.list_subgroups()
+  soc.get_norms(key="optional")
+  soc.list_archetypes()
+  soc.get_memory(limit=50)
+
+Custom data dir:
+  soc = AgentSociology(data_dir=Path("/custom/path"))
+
+================================================================================
+DATA LOCATION
+--------------------------------------------------------------------------------
+
+Default: ~/.agentsociology/
+  subgroups.json
+  norms.json
+  archetypes.json
+  memory.json
+
+Override: --data-dir /path (CLI) or AgentSociology(data_dir=Path(...))
+
+================================================================================
+ARCHETYPE ROLES
+--------------------------------------------------------------------------------
+
+Seeker    - Explores new ideas
+Balancer  - Mediates, reconciles
+Guardian  - Protects boundaries
+Builder   - Implements, executes
+Muse      - Inspires, creative
+
+================================================================================
+LIMITS
+--------------------------------------------------------------------------------
+
+MAX_SUBGROUP_SIZE: 20 agents
+MAX_NORM_HISTORY: 100 entries
+
+================================================================================
+RESOURCES
+--------------------------------------------------------------------------------
+
+README:      AgentSociology/README.md
+Examples:    AgentSociology/EXAMPLES.md
+GitHub:      https://github.com/DonkRonk17/AgentSociology
+
+================================================================================
